@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Für Sumeyra</title>
+<meta name="claude:search" content="An animated farewell card for a teacher. The viewer taps a red wax seal on a kraft-paper airmail envelope, the flap opens and a handwritten-style letter in German on lined notebook paper slides out. Mustard-yellow graph-paper background with drifting paper planes, pencils and German letters, plus a link to follow on Instagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Archivo+Black&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2b632;--grid:rgba(29,42,68,.13);--ink:#1d2a44;--kraft:#c99560;--kraft2:#b8834f;--kraft3:#d6a874;--red:#d93a2b;--blue:#2350b8;--paper:#fffef9;--line:#c9dcf2}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow:hidden;display:grid;place-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.d{position:absolute;bottom:-60px;color:var(--ink);opacity:0;animation:up linear infinite;font:700 26px Caveat,cursive;white-space:nowrap}
+.d svg{width:38px;display:block;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+@keyframes up{0%{transform:translate(0,0) rotate(-15deg);opacity:0}10%{opacity:.45}50%{transform:translate(30px,-55vh) rotate(10deg)}90%{opacity:.45}100%{transform:translate(-10px,-115vh) rotate(-8deg);opacity:0}}
+</style>
+<div id="sky"></div>
+
+<style>
+#stage{position:relative;display:grid;justify-items:center;gap:30px;padding:20px;transition:opacity .6s,transform .6s}
+#stage h1{margin:0;font:clamp(36px,9vw,56px)/1 "Archivo Black",sans-serif;color:var(--ink);text-align:center;letter-spacing:-.01em;text-shadow:4px 4px 0 var(--paper)}
+#hint{margin:0;font:700 24px Caveat,cursive;text-align:center;transition:opacity .4s}
+.env{position:relative;width:min(86vw,370px);aspect-ratio:3/2;perspective:900px;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+.env.open{animation:none}
+.back{position:absolute;inset:0;border-radius:6px;padding:9px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,var(--paper) 14px 21px,var(--blue) 21px 35px,var(--paper) 35px 42px);box-shadow:10px 12px 0 var(--ink)}
+.back::after{content:"";display:block;height:100%;background:var(--kraft2);border-radius:2px}
+.letter{position:absolute;left:8%;right:8%;top:9%;height:84%;background:var(--paper);border-radius:3px;padding:12px 14px;font:700 22px Caveat,cursive;transition:transform 1s cubic-bezier(.2,.8,.2,1) .55s;z-index:2;background-image:repeating-linear-gradient(transparent 0 23px,var(--line) 23px 24px)}
+.env.open .letter{transform:translateY(-64%)}
+.front{position:absolute;inset:9px;z-index:3;overflow:hidden;pointer-events:none}
+.front::before{content:"";position:absolute;inset:0;background:var(--kraft);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.front::after{content:"";position:absolute;inset:0;background:var(--kraft3);clip-path:polygon(0 100%,50% 50%,100% 100%)}
+.stamp{position:absolute;right:16px;bottom:14px;z-index:4;width:58px;height:70px;background:var(--paper);padding:5px;rotate:6deg;mask:radial-gradient(circle 3px at 3px 3px,#0000 98%,#000) -3px -3px/8px 8px;pointer-events:none}
+.stamp div{height:100%;background:var(--blue);color:var(--paper);display:grid;place-items:center;font:20px "Archivo Black",sans-serif}
+.mark{position:absolute;right:52px;bottom:22px;z-index:5;width:66px;height:66px;border:2px solid rgba(29,42,68,.6);border-radius:50%;display:grid;place-items:center;font:800 9px/1.2 Nunito,sans-serif;text-align:center;color:rgba(29,42,68,.7);rotate:-14deg;pointer-events:none}
+.flap{position:absolute;left:9px;right:9px;top:9px;height:56%;transform-origin:top;transition:transform .7s ease,z-index 0s .35s;z-index:6}
+.flap::before{content:"";position:absolute;inset:0;background:var(--kraft2);clip-path:polygon(0 0,100% 0,50% 100%)}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.seal{position:absolute;left:50%;top:57%;translate:-50% -50%;z-index:7;width:66px;height:66px;border:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ec5546,var(--red) 55%,#8e1d14);border-radius:46% 54% 50% 50%/52% 48% 52% 48%;box-shadow:0 4px 0 #7a1a12,0 8px 14px rgba(0,0,0,.25);display:grid;place-items:center;font:28px "Archivo Black",sans-serif;color:#ffd9cf;text-shadow:0 -1px 0 #7a1a12;transition:transform .3s,opacity .3s;animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-10deg) scale(1.06)}90%{transform:rotate(8deg) scale(1.06)}95%{transform:rotate(-4deg)}}
+.seal:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.env.open .seal{opacity:0;transform:scale(.3) rotate(40deg);pointer-events:none;animation:none}
+#stage.gone{opacity:0;transform:scale(.9) translateY(40px);pointer-events:none}
+</style>
+<main id="stage">
+  <h1>Für Sumeyra</h1>
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="letter">Liebe Sumeyra,</div>
+    <div class="front"></div>
+    <div class="stamp"><div>DE</div></div>
+    <div class="mark">STUTTGART<br>15.12.2026</div>
+    <div class="flap"></div>
+    <button class="seal" id="seal" aria-label="Brief öffnen">V</button>
+  </div>
+  <p id="hint">↑ Siegel aufbrechen</p>
+</main>
+
+<style>
+#read{position:fixed;inset:0;display:grid;place-items:center;padding:24px 16px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .7s}
+#read.on{opacity:1;pointer-events:auto}
+.card{position:relative;width:min(100%,560px);margin:auto;background:var(--paper);border-radius:4px;padding:clamp(26px,6vw,44px) clamp(20px,5vw,40px) clamp(26px,6vw,40px) clamp(52px,12vw,76px);box-shadow:12px 14px 0 var(--ink);transform:translateY(50px) rotate(-2deg) scale(.95);transition:transform .9s cubic-bezier(.2,.8,.2,1);background-image:linear-gradient(90deg,transparent clamp(38px,9vw,58px),rgba(217,58,43,.55) 0 calc(clamp(38px,9vw,58px) + 2px),transparent 0),repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px)}
+#read.on .card{transform:rotate(-.6deg)}
+.card::before{content:"";position:absolute;top:-14px;left:50%;translate:-50%;width:110px;height:28px;background:rgba(242,182,50,.75);rotate:-3deg}
+.card h2{margin:0 0 8px;font:700 clamp(38px,8vw,50px)/1.05 Caveat,cursive;color:var(--red)}
+.card p{margin:0 0 14px;font:500 clamp(21px,4.6vw,25px)/1.36 Caveat,cursive}
+.card p,.card h2,.sig{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
+#read.on .card .show{opacity:1;transform:none}
+.sig{font:700 34px Caveat,cursive;color:var(--blue);display:inline-block;border-bottom:3px solid var(--blue);padding:0 6px;rotate:-3deg}
+.ig{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 20px;border-radius:8px;background:var(--ink);color:var(--paper);font:800 16px Nunito,sans-serif;text-decoration:none;box-shadow:5px 5px 0 var(--bg);transition:transform .15s,box-shadow .15s}
+.ig:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--bg)}
+.ig:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ig svg{width:22px;fill:none;stroke:currentColor;stroke-width:2}
+.again{display:block;margin:20px 0 0;min-height:44px;border:0;background:none;color:#7b7f8f;font:700 15px Nunito,sans-serif;cursor:pointer;text-decoration:underline}
+</style>
+<section id="read" aria-live="polite">
+  <article class="card">
+    <h2>Liebe Sumeyra,</h2>
+    <p>ich bin wirklich froh, dass ich mich genau für diese Schule entschieden habe – und dass du dich genau für diesen Beruf entschieden hast.</p>
+    <p>Es war ein wunderschönes, fast ganzes Jahr. Ich durfte noch einmal in meine Studentenzeit zurückkehren, und das hat mir so viele schöne Gefühle geschenkt.</p>
+    <p>Ich hoffe sehr, dass die Schließung der Schule deiner Karriere nicht schadet. Ich wünsche dir von Herzen alles Gute – beruflich und privat.</p>
+    <p>Wenn es für dich okay ist, würde ich mich freuen, in Kontakt zu bleiben. Folg mir gern auf Instagram:</p>
+    <p><a class="ig" href="https://www.instagram.com/almostfeelbad/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@almostfeelbad</a></p>
+    <p>Danke für alles!</p>
+    <div class="sig">Vitalii</div>
+    <button class="again" id="again">Noch einmal öffnen</button>
+  </article>
+</section>
+
+<script>
+{
+const plane='<svg viewBox="0 0 40 40"><path d="M3 18 37 4 27 36 19 24Z"/><path d="M37 4 19 24 17 33 23 27"/></svg>';
+const pencil='<svg viewBox="0 0 40 40"><path d="M8 32 6 38 12 36 36 12 30 6Z"/><path d="M26 10l6 6M8 32l4 4"/></svg>';
+const star='<svg viewBox="0 0 40 40"><path d="M20 4l4 11 12 1-9 8 3 12-10-7-10 7 3-12-9-8 12-1z"/></svg>';
+const items=[plane,'ä','der die das',pencil,'ö','ß',plane,'ü','Grammatik',star,'!?',pencil,'Aa',plane,'Danke'];
+document.getElementById('sky').innerHTML=items.map((t,i)=>`<span class="d" style="left:${(i*7+Math.random()*6)%96}%;animation-duration:${12+Math.random()*10}s;animation-delay:${-Math.random()*20}s">${t}</span>`).join('');
+const env=document.getElementById('env'),stage=document.getElementById('stage'),read=document.getElementById('read'),hint=document.getElementById('hint');
+const parts=[...read.querySelectorAll('.card h2,.card p,.sig')];
+let timers=[];
+function open(){
+  env.classList.add('open');hint.style.opacity=0;
+  timers.push(setTimeout(()=>stage.classList.add('gone'),1900));
+  timers.push(setTimeout(()=>{read.classList.add('on');parts.forEach((p,i)=>timers.push(setTimeout(()=>p.classList.add('show'),300+i*350)))},2300));
+}
+function reset(){
+  timers.forEach(clearTimeout);timers=[];
+  read.classList.remove('on');parts.forEach(p=>p.classList.remove('show'));
+  setTimeout(()=>{stage.classList.remove('gone');env.classList.remove('open');hint.style.opacity=''},500);
+}
+document.getElementById('seal').addEventListener('click',open);
+document.getElementById('again').addEventListener('click',reset);
+}
+</script>
+</body>
+</html>
